@@ -55,7 +55,12 @@ app.use('/api', limiter);
 
 // Body parser, reading data from body into req.body
 app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true, limit: '10kb' }))
 app.use(cookieParser());
+
+// Method override for forms (to support PATCH/DELETE from forms)
+const methodOverride = require('method-override');
+app.use(methodOverride('_method'));
 
 // Data sanitization against NoSQL query injection
 // app.use(mongoSanitize({ replaceWith: '_' })); // Temporarily disabled due to Express compatibility issue
