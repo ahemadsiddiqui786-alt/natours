@@ -10,6 +10,7 @@ process.on('uncaughtException', err => {
 });
 
 dotenv.config({ path: './config.env' });
+console.log('JWT_SECRET loaded:', process.env.JWT_SECRET);
 const app = require('./app');
 
 mongoose.connect("mongodb://localhost:27017/natours-test")

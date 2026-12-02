@@ -48,7 +48,7 @@ block content
 
         .user-view__form-container
           h2.heading-secondary.ma-bt-md Password change
-          form.form.form-user-settings(action='/updateMyPassword' method='POST')
+          form.form.form-user-password(action='/updateMyPassword' method='POST')
             input(type='hidden', name='_method', value='PATCH')
             .form__group
               label.form__label(for='password-current') Current password

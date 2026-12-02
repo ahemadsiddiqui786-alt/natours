@@ -89,6 +89,7 @@ exports.protect = catchAsync(async (req, res, next) => {
         return next(new AppError('You are not logged in! Please login to get access.', 401));
       }
     //2) Verification token
+    console.log('JWT_SECRET in protect:', process.env.JWT_SECRET);
     const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
     //3) Check if user still exists
     const currentUser = await User.findById(decoded.id);

@@ -7308,30 +7308,29 @@ exports.logout = logout;
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.updateData = void 0;
+exports.updateSettings = void 0;
 var _axios = _interopRequireDefault(require("axios"));
 var _alerts = require("./alerts");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable */
 
-const updateData = async (name, email) => {
+// type is either 'password' or 'data'
+const updateSettings = async (data, type) => {
   try {
+    const url = type === 'password' ? 'http://localhost:8000/api/v1/users/updateMyPassword' : 'http://localhost:8000/api/v1/users/updateMe';
     const res = await (0, _axios.default)({
       method: 'PATCH',
-      url: 'http://localhost:8000/api/v1/users/updateMe',
-      data: {
-        name,
-        email
-      }
+      url,
+      data
     });
     if (res.data.status === 'success') {
-      (0, _alerts.showAlert)('success', 'Data updated successfully!');
+      (0, _alerts.showAlert)('success', `${type.toUpperCase()} updated successfully!`);
     }
   } catch (err) {
     (0, _alerts.showAlert)('error', err.response.data.message);
   }
 };
-exports.updateData = updateData;
+exports.updateSettings = updateSettings;
 },{"axios":"../../../node_modules/axios/index.js","./alerts":"alerts.js"}],"index.js":[function(require,module,exports) {
 "use strict";
 
@@ -7348,6 +7347,7 @@ const mapBox = document.getElementById('map');
 const loginForm = document.querySelector('.form--login');
 const logOutBtn = document.querySelector('.nav__el--logout');
 const userDataForm = document.querySelector('.form-user-data');
+const userPasswordForm = document.querySelector('.form-user-password');
 
 // DELEGATION
 if (mapBox) {
@@ -7370,7 +7370,10 @@ if (userDataForm) {
     e.preventDefault();
     const name = document.getElementById('name').value;
     const email = document.getElementById('email').value;
-    (0, _updateSettings.updateData)(name, email);
+    (0, _updateSettings.updateSettings)({
+      name,
+      email
+    }, 'data');
   });
 }
 },{"core-js/modules/web.timers.js":"../../../node_modules/core-js/modules/web.timers.js","core-js/modules/web.immediate.js":"../../../node_modules/core-js/modules/web.immediate.js","core-js/modules/web.dom.iterable.js":"../../../node_modules/core-js/modules/web.dom.iterable.js","./mapbox":"mapbox.js","./login":"login.js","./updateSettings":"updateSettings.js"}],"../../../node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
