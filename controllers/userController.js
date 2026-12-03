@@ -35,12 +35,21 @@ exports.updateMe = catchAsync(async (req, res) => {
         runValidators: true
     });
     
-    res.status(200).json({
-        status: 'success',
-        data: {
-            user: updatedUser
-        }
-    });
+    // Check if request is from a form submission (has _method parameter or Accept: text/html)
+    // API requests (axios, fetch) should always return JSON
+    const isFormSubmission = req.body._method || req.headers.accept?.includes('text/html');
+    
+    if (isFormSubmission) {
+        // Redirect back to profile page with success message
+        res.redirect('/me');
+    } else {
+        res.status(200).json({
+            status: 'success',
+            data: {
+                user: updatedUser
+            }
+        });
+    }
 });
 
 exports.deleteMe = catchAsync(async (req, res) => {

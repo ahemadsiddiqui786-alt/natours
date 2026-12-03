@@ -7376,6 +7376,22 @@ if (userDataForm) {
     }, 'data');
   });
 }
+if (userPasswordForm) userPasswordForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  document.querySelector('.btn--save-password').textContent = 'Updating...';
+  const passwordCurrent = document.getElementById('password-current').value;
+  const password = document.getElementById('password').value;
+  const passwordConfirm = document.getElementById('password-confirm').value;
+  await (0, _updateSettings.updateSettings)({
+    passwordCurrent,
+    password,
+    passwordConfirm
+  }, 'password');
+  document.querySelector('.btn--save-password').textContent = 'Save password';
+  document.getElementById('password-current').value = '';
+  document.getElementById('password').value = '';
+  document.getElementById('password-confirm').value = '';
+});
 },{"core-js/modules/web.timers.js":"../../../node_modules/core-js/modules/web.timers.js","core-js/modules/web.immediate.js":"../../../node_modules/core-js/modules/web.immediate.js","core-js/modules/web.dom.iterable.js":"../../../node_modules/core-js/modules/web.dom.iterable.js","./mapbox":"mapbox.js","./login":"login.js","./updateSettings":"updateSettings.js"}],"../../../node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
 var global = arguments[3];
 var OVERLAY_ID = '__parcel__error__overlay__';

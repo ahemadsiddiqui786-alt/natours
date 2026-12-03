@@ -67,7 +67,14 @@ app.use(cookieParser());
 
 // Method override for forms (to support PATCH/DELETE from forms)
 const methodOverride = require('method-override');
-app.use(methodOverride('_method'));
+app.use(methodOverride((req, res) => {
+  if (req.body && typeof req.body === 'object' && '_method' in req.body) {
+    const method = req.body._method;
+    delete req.body._method;
+    return method.toUpperCase();
+  }
+  return null;
+}));
 
 // Data sanitization against NoSQL query injection
 // app.use(mongoSanitize({ replaceWith: '_' })); // Temporarily disabled due to Express compatibility issue
