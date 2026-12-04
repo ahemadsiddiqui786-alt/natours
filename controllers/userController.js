@@ -7,8 +7,8 @@ const factory = require('./handlerFactory');
 const filterObj = (obj, ...allowedFields) => {
     const newObj = {};
     Object.keys(obj).forEach(el => {
-        if(allowedFields.includes(el))
-        newObj[el] = obj[el];
+        if (allowedFields.includes(el))
+            newObj[el] = obj[el];
     })
     return newObj;
 }
@@ -19,13 +19,15 @@ exports.getMe = (req, res, next) => {
 }
 
 exports.updateMe = catchAsync(async (req, res) => {
+    console.log(req.file);
+    console.log(req.body);
     // 1) Create error if user POSTs to password data
-    if(req.body.password || req.body.passwordConfirm) {
-        return 
-            new AppError(
+    if (req.body.password || req.body.passwordConfirm) {
+        return
+        new AppError(
             'This route is not for password updates. Please use /updateMyPassword.',
-             400
-            )
+            400
+        )
     }
     // 2) Filtered out unwanted fields names that are not allowed to be updated
     const filteredBody = filterObj(req.body, 'name', 'email');
@@ -34,11 +36,11 @@ exports.updateMe = catchAsync(async (req, res) => {
         new: true,
         runValidators: true
     });
-    
+
     // Check if request is from a form submission (has _method parameter or Accept: text/html)
     // API requests (axios, fetch) should always return JSON
     const isFormSubmission = req.body._method || req.headers.accept?.includes('text/html');
-    
+
     if (isFormSubmission) {
         // Redirect back to profile page with success message
         res.redirect('/me');
@@ -54,17 +56,17 @@ exports.updateMe = catchAsync(async (req, res) => {
 
 exports.deleteMe = catchAsync(async (req, res) => {
     await User.findByIdAndUpdate(req.user.id, { active: false });
-    
+
     res.status(204).json({
         status: 'success',
         data: null
     });
 });
-exports.createUser =(req,res) => {
+exports.createUser = (req, res) => {
     res.status(500).json({
-        status:'error',
-        message:'This route is not defined! Please use /signup instead.'
-           });
+        status: 'error',
+        message: 'This route is not defined! Please use /signup instead.'
+    });
 };
 
 exports.getAllUsers = factory.getAll(User);
