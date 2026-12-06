@@ -1,8 +1,31 @@
 /* eslint-disable */
+const multer = require('multer');
 const User = require('./../models/userModel');
 const catchAsync = require('./../utils/catchAsync');
 const AppError = require('./../utils/appError');
 const factory = require('./handlerFactory');
+
+const multerStorage = multer.diskStorage({    
+    destination:(req, file, cb) => {
+        cb(null, 'public/img/users');
+    },
+    filename: (req, file, cb) => {
+        const ext = file.mimetype.split('/')[1];
+        cb(null, `user-${req.user.id}-${Date.now()}.${ext}`);
+    }
+});
+
+const multerFilter = (req, file, cb) => {
+    if (file.mimetype.startsWith('image')) {
+        cb(null, true);
+    } else {
+        cb(new AppError('Not an image! Please upload only images.', 400), false);
+    }
+}
+
+const upload = multer({ storage: multerStorage, fileFilter: multerFilter });
+
+exports.uploadUserPhoto = upload.single('photo');
 
 const filterObj = (obj, ...allowedFields) => {
     const newObj = {};
@@ -39,7 +62,7 @@ exports.updateMe = catchAsync(async (req, res) => {
 
     // Check if request is from a form submission (has _method parameter or Accept: text/html)
     // API requests (axios, fetch) should always return JSON
-    const isFormSubmission = req.body._method || req.headers.accept?.includes('text/html');
+    const isFormSubmission = req.body._method || (req.headers.accept && req.headers.accept.includes('text/html'));
 
     if (isFormSubmission) {
         // Redirect back to profile page with success message
