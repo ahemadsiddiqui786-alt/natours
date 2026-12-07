@@ -27,6 +27,12 @@ const upload = multer({ storage: multerStorage, fileFilter: multerFilter });
 
 exports.uploadUserPhoto = upload.single('photo');
 
+exports.resizeUserPhoto = catchAsync(async (req, res, next) => {
+    if (!req.file) {
+        return next();
+    }
+});
+
 const filterObj = (obj, ...allowedFields) => {
     const newObj = {};
     Object.keys(obj).forEach(el => {
