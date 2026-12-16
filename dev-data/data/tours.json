@@ -466,5 +466,56 @@
         "day": 5
       }
     ]
+  },
+  {
+    "startLocation": {
+      "description": "Moab, Utah, USA",
+      "type": "Point",
+      "coordinates": [-109.5498, 38.5733],
+      "address": "Moab, UT 84532, USA"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 25,
+    "images": ["tour-8-1.jpg", "tour-8-2.jpg", "tour-8-3.jpg"],
+    "startDates": [
+      "2021-03-15T09:00:00.000Z",
+      "2021-04-20T09:00:00.000Z",
+      "2021-05-18T09:00:00.000Z",
+      "2021-09-12T09:00:00.000Z",
+      "2021-10-10T09:00:00.000Z"
+    ],
+    "_id": "5c88fa8cf4afda39709c2978",
+    "name": "The Mountain Biker",
+    "duration": 5,
+    "maxGroupSize": 12,
+    "difficulty": "difficult",
+    "guides": ["5c8a1f292f8fb814b56fa184", "5c8a211f2f8fb814b56fa189"],
+    "price": 897,
+    "summary": "Epic mountain biking through Moab's legendary slickrock trails",
+    "description": "Experience the world-famous mountain biking trails of Moab, Utah. Ride the Slickrock Trail, Porcupine Rim, and Amasa Back with expert guides. This tour is for experienced mountain bikers looking for an adrenaline-packed adventure through some of the most spectacular red rock landscapes on Earth.",
+    "imageCover": "tour-8-cover.jpg",
+    "locations": [
+      {
+        "_id": "5c88fa8cf4afda39709c297c",
+        "description": "Slickrock Trailhead",
+        "type": "Point",
+        "coordinates": [-109.5498, 38.5733],
+        "day": 1
+      },
+      {
+        "_id": "5c88fa8cf4afda39709c297b",
+        "description": "Porcupine Rim Trail",
+        "type": "Point",
+        "coordinates": [-109.5001, 38.6122],
+        "day": 3
+      },
+      {
+        "_id": "5c88fa8cf4afda39709c297a",
+        "description": "Amasa Back Trail",
+        "type": "Point",
+        "coordinates": [-109.5203, 38.5987],
+        "day": 5
+      }
+    ]
   }
 ]

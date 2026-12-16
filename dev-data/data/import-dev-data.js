@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const slugify = require('slugify');
 const Tour = require('../../models/TourModel');
 const User = require('../../models/userModel');
 const Review = require('../../models/reviewModel');
@@ -38,8 +39,14 @@ const importData = async () => {
         );
         console.log('Users imported successfully');
 
+        // Generate slugs for tours before importing
+        const toursWithSlugs = tours.map(tour => ({
+            ...tour,
+            slug: tour.slug || slugify(tour.name, { lower: true })
+        }));
+
         await Tour.bulkWrite(
-            tours.map((tour) => ({
+            toursWithSlugs.map((tour) => ({
                 replaceOne: {
                     filter: { name: tour.name },
                     replacement: tour,
