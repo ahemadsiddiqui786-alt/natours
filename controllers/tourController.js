@@ -43,17 +43,17 @@ exports.resizeTourImages = catchAsync(async (req, res, next) => {
    // 2) Images
    req.body.images = [];
 
-   req.files.images.foreach(async (file, i) => {
+   await Promise.all(req.files.images.map(async (file, i) => {
      const filename = `tour-${req.params.id}-${Date.now()}-${i + 1}.jpeg`;
 
-     await sharp(req.files.imageCover[0].buffer)
+     await sharp(file.buffer)
        .resize(2000, 1333)
        .toFormat('jpeg')
        .jpeg({ quality:90 })
        .toFile(`public/img/tours/${filename}`);
      req.body.images.push(filename);
-   });
-
+   })
+  );
    next();
 });
 
