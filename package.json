@@ -10,10 +10,15 @@
     "start:dev": "nodemon server.js",
     "start:prod": "NODE_ENV=production nodemon server.js",
     "watch:js": "parcel watch ./public/img/js/index.js --out-dir ./public/img/js --out-file bundle.js",
-    "build:js": "parcel build ./public/img/js/index.js --out-dir ./public/img/js --out-file bundle.js"
+    "build:js": "parcel build ./public/img/js/index.js --out-dir ./public/img/js --out-file bundle.js",
+    "sendgrid:check": "node scripts/sendgrid.js check",
+    "sendgrid:render": "node scripts/sendgrid.js render",
+    "sendgrid:newsletter": "node scripts/sendgrid.js newsletter"
   },
   "dependencies": {
     "@babel/polyfill": "^7.12.1",
+    "@sendgrid/client": "^8.1.6",
+    "@sendgrid/mail": "^8.1.6",
     "axios": "^1.21.1",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
