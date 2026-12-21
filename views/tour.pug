@@ -90,6 +90,6 @@ block content
         p.cta__text= `${tour.duration} days. 1 adventure. Infinite memories.Make it yours today!`
 
         if user
-          button.btn.btn--green.span-all-rows#book-tour Book tour now!
+          button.btn.btn--green.span-all-rows#book-tour(data) Book tour now!
         else
           a.btn.btn--green.span-all-rows(href='/login') Log in to book tour
