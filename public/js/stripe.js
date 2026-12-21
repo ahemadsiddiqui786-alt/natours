@@ -1,0 +1,2 @@
+/* eslint-disable */
+const stripe = Stripe(pk_test_51UoWfVPIwqSkwuCOG28gw1efM5EtVdODcWPL9gCPggttTryuOQv1JkxifptCuMJEFTxEBSmeBXdR88dQ7janv95m005sEGmq1F);

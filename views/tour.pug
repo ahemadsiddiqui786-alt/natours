@@ -6,6 +6,7 @@ block append head
   script(src='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js')
   meta(name='mapbox-access-token', content=process.env.MAPBOX_ACCESS_TOKEN)
   script(type="module", src="/img/js/mapbox.js")
+  script(src="https://js.stripe.com/v3/")
 
 mixin overviewBox(label, text, icon)
   .overview-box__detail
@@ -90,6 +91,6 @@ block content
         p.cta__text= `${tour.duration} days. 1 adventure. Infinite memories.Make it yours today!`
 
         if user
-          button.btn.btn--green.span-all-rows#book-tour(data) Book tour now!
+          button.btn.btn--green.span-all-rows#book-tour(data-tour-id=`${tour.id}`) Book tour now!
         else
           a.btn.btn--green.span-all-rows(href='/login') Log in to book tour
