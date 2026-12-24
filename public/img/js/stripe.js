@@ -8,12 +8,11 @@ export const bookTour = async tourId => {
         const session = await axios(`/api/v1/bookings/checkout-session/${tourId}`);
 
         // 2) Redirect the user to the Stripe-hosted Checkout page
-        await stripe.redirectToCheckout({
-            sessionId: session.data.session.id
-        });
+        window.location.assign(session.data.session.url);
     }catch(err){
         console.log(err);
-        showAlert('error', err);
+        const message = (err.response && err.response.data && err.response.data.message) || err.message || 'Something went wrong while booking the tour';
+        showAlert('error', message);
     }
     
 };

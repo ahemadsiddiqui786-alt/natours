@@ -82,10 +82,25 @@ async function initMap(locations) {
         .addTo(map);
 
       // Add popup
-      new mapboxgl.Popup({ offset: 30, closeOnClick: false })
+      const popup = new mapboxgl.Popup({
+        offset: 30,
+        closeOnClick: false,
+        // Mapbox defaults to focusing the first focusable element, which is the
+        // close button marked aria-hidden="true". That triggers Chrome's
+        // "Blocked aria-hidden on an element because its descendant retained focus".
+        focusAfterOpen: false
+      })
         .setLngLat(coords)
-        .setHTML(`<p>Day ${index + 1}: ${loc.description}</p>`)
-        .addTo(map);
+        .setHTML(`<p>Day ${index + 1}: ${loc.description}</p>`);
+
+      // Keep the close button accessible to keyboard/screen-reader users.
+      popup.on('open', () => {
+        const popupElement = popup.getElement();
+        const closeButton = popupElement && popupElement.querySelector('.mapboxgl-popup-close-button');
+        if (closeButton) closeButton.removeAttribute('aria-hidden');
+      });
+
+      popup.addTo(map);
 
       bounds.extend(coords);
     });
