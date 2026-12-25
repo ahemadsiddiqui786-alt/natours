@@ -1,5 +1,5 @@
 /* eslint-disable */
-const Tour = require('../models/TourModel');
+const Tour = require('../models/tourModel');
 const User = require('../models/userModel');
 const Booking = require('../models/bookingModel');
 const catchAsync = require('../utils/catchAsync');

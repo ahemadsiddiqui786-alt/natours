@@ -1,15 +1,26 @@
 /* eslint-disable */
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-const Tour = require('../models/TourModel');
+const Tour = require('../models/tourModel');
 const Booking = require('../models/bookingModel');
 const catchAsync = require('../utils/catchAsync');
 const factory = require('./handlerFactory');
 const AppError = require('../utils/appError');
+
+const getStripe = () => {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) {
+    throw new AppError('Stripe is not configured.', 500);
+  }
+  return require('stripe')(key);
+};
+
 exports.getCheckoutSession = catchAsync(async (req, res, next) => {
   // 1) Get the currently booked tour
   const tour = await Tour.findById(req.params.tourId);
-  console.log(tour);
+  if (!tour) {
+    return next(new AppError('No tour found with that ID.', 404));
+  }
   // 2) Create checkout session
+  const stripe = getStripe();
   const session = await stripe.checkout.sessions.create({
     allowed_payment_method_types: ['card'],
     mode: 'payment',
@@ -43,8 +54,8 @@ exports.createBookingCheckout = catchAsync(async (req, res, next) => {
   // This is only TEMPORARY, because it's UNSECURE: everyone can make bookings without paying
   const {tour, user, price} = req.query;
 
-  if(!tour && !user && !price) return next();
-  await Booking.create({tour, user, price})
+  if (!tour || !user || !price) return next();
+  await Booking.create({tour, user, price});
 
   res.redirect(req.originalUrl.split('?')[0]);
 });

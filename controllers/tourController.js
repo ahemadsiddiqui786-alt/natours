@@ -1,7 +1,7 @@
 /* eslint-disable */
 const multer = require('multer');
 const sharp = require('sharp');
-const Tour = require('../models/TourModel');
+const Tour = require('../models/tourModel');
 const catchAsync = require('./../utils/catchAsync');
 const factory = require('./handlerFactory');
 const AppError = require('./../utils/appError');
@@ -61,7 +61,7 @@ exports.aliasTopTours = (req, res, next) => {
     req.query.limit = '5';
     req.query.sort = '-ratingsAverage,price';
     req.query.fields = 'name,price,ratingsAverage,summary,difficulty';
-    // next();
+    next();
 };
 exports.getAllTours = (req, res, next) => {
     console.log('req.query:', JSON.stringify(req.query, null, 2));

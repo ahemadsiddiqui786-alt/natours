@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "buildCommand": "node scripts/prepare-mongo-binary.js",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{views/**,public/**,dev-data/data/**,mongo-bin/**}"
+    }
+  }
+}

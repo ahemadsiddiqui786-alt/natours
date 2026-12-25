@@ -13,12 +13,14 @@
     "build:js": "parcel build ./public/img/js/index.js --out-dir ./public/img/js --out-file bundle.js",
     "sendgrid:check": "node scripts/sendgrid.js check",
     "sendgrid:render": "node scripts/sendgrid.js render",
-    "sendgrid:newsletter": "node scripts/sendgrid.js newsletter"
+    "sendgrid:newsletter": "node scripts/sendgrid.js newsletter",
+    "ai:stream": "node scripts/ai-gateway-stream.js"
   },
   "dependencies": {
     "@babel/polyfill": "^7.12.1",
     "@sendgrid/client": "^8.1.6",
     "@sendgrid/mail": "^8.1.6",
+    "@vercel/analytics": "^2.0.1",
     "axios": "^1.21.1",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
@@ -33,6 +35,7 @@
     "jsonwebtoken": "^9.0.3",
     "method-override": "^3.0.0",
     "mongodb": "^7.6.0",
+    "mongodb-memory-server-core": "^12.1.0",
     "mongoose": "^9.9.4",
     "morgan": "^1.11.0",
     "multer": "^2.5.0",

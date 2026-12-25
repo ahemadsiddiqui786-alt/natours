@@ -17,8 +17,11 @@ const userRouter = require('./routes/userRoutes');
 const reviewRouter = require('./routes/reviewRoutes');
 const bookingRouter = require('./routes/bookingRoutes');
 const viewRouter = require('./routes/viewRoutes');
+const { connectDatabase } = require('./utils/db');
+
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
@@ -103,6 +106,16 @@ app.use((req, res, next) => {
     // console.log(req.cookies);
     next();
 })
+
+// Ensure a database connection exists before handling dynamic routes
+app.use(async (req, res, next) => {
+    try {
+        await connectDatabase();
+    } catch (err) {
+        return next(err);
+    }
+    next();
+});
 
 // 3) Routes
 app.use('/', viewRouter);

@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "6b2cba4c7a30dcec2a3abf3c",
+    "tour": "5c88fa8cf4afda39709c2966",
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "price": 2997,
+    "createdAt": "2026-12-24T06:20:42.000Z",
+    "paid": true,
+    "__v": 0
+  },
+  {
+    "_id": "6b2cf1f6bf887574ed61a912",
+    "tour": "5c88fa8cf4afda39709c2951",
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "price": 397,
+    "createdAt": "2026-12-24T10:19:28.657Z",
+    "paid": true,
+    "__v": 0
+  }
+]

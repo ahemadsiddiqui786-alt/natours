@@ -41,8 +41,14 @@ const createSendToken = (user, statusCode, res) => {
 exports.signup = catchAsync(async (req, res, next) => {
   const newUser = await User.create(req.body);
 
-  const url = `${req.protocol}://${req.get('host')}/me`;
-  await new Email(newUser, url).sendWelcome();
+  try {
+    const url = `${req.protocol}://${req.get('host')}/me`;
+    await new Email(newUser, url).sendWelcome();
+  } catch (err) {
+    // Signup should still succeed if the email provider is unavailable.
+    console.error('Welcome email failed:', err.message);
+  }
+
   createSendToken(newUser, 201, res);
 });
 
@@ -76,7 +82,6 @@ exports.logout = (req, res) => {
 }
 
 exports.protect = catchAsync(async (req, res, next) => {
-  console.log("PROTECT");
   //1) Getting token and check of it's there
 
   let token;
@@ -92,7 +97,6 @@ exports.protect = catchAsync(async (req, res, next) => {
     return next(new AppError('You are not logged in! Please login to get access.', 401));
   }
   //2) Verification token
-  console.log('JWT_SECRET in protect:', process.env.JWT_SECRET);
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
   //3) Check if user still exists
   const currentUser = await User.findById(decoded.id);
@@ -123,7 +127,6 @@ exports.protect = catchAsync(async (req, res, next) => {
 
 // Only for rendered pages, no errors!
 exports.isLoggedIn = async (req, res, next) => {
-  console.log("PROTECT");
   if (req.cookies.jwt) {
     try {
 
@@ -170,37 +173,15 @@ exports.restrictTo = (...roles) => {
 };
 
 exports.forgotPassword = catchAsync(async (req, res, next) => {
-  console.log('=== FORGOT PASSWORD START ===');
-  console.log('Email:', req.body.email);
-
   // 1) Get user based on POSTed email
   const user = await User.findOne({ email: req.body.email });
-  console.log('User found:', user ? 'YES' : 'NO');
   if (!user) {
-    console.log('No user found, returning 404');
     return next(new AppError('There is no user with that email address.', 404));
   }
 
   // 2) Generate the random reset token
-  console.log('Generating reset token...');
   const resetToken = user.createPasswordResetToken();
-  console.log('Reset token generated:', resetToken);
-  console.log('Hashed token in user:', user.resetPasswordToken);
-  console.log('Expires:', user.resetPasswordExpires);
-
-  console.log('Saving user...');
-  try {
-    await user.save({ validateBeforeSave: false });
-    console.log('User saved successfully');
-
-    // Verify it was saved
-    const savedUser = await User.findById(user._id);
-    console.log('After save - Hashed token in DB:', savedUser.resetPasswordToken);
-    console.log('After save - Expires:', savedUser.resetPasswordExpires);
-  } catch (saveErr) {
-    console.error('SAVE ERROR:', saveErr);
-    throw saveErr;
-  }
+  await user.save({ validateBeforeSave: false });
 
   // 3) Send it to user's email
   try {
@@ -208,14 +189,12 @@ exports.forgotPassword = catchAsync(async (req, res, next) => {
       'host'
     )}/api/v1/users/resetPassword/${resetToken}`;
     await new Email(user, resetURl).sendPasswordReset();
-    console.log('Email sent successfully');
 
     res.status(200).json({
       status: 'success',
       message: 'Token sent to email!'
     });
   } catch (err) {
-    console.error('Email error:', err);
     user.resetPasswordToken = undefined;
     user.resetPasswordExpires = undefined;
     await user.save({ validateBeforeSave: false });
@@ -227,48 +206,30 @@ exports.forgotPassword = catchAsync(async (req, res, next) => {
 });
 
 exports.resetPassword = catchAsync(async (req, res, next) => {
-  console.log('=== RESET PASSWORD START ===');
-  console.log('Token from params:', req.params.token);
-  console.log('Body:', req.body);
-
-  //1) Get token based on the token
+  // 1) Get token based on the token
   const hashedToken = crypto
     .createHash('sha256')
     .update(req.params.token)
     .digest('hex');
-  console.log('Hashed token:', hashedToken);
-
-  // First, check what's in the DB without expiration filter
-  const userWithToken = await User.findOne({ resetPasswordToken: hashedToken });
-  console.log('User with matching token (no expiry check):', userWithToken ? 'YES' : 'NO');
-  if (userWithToken) {
-    console.log('Token expires:', userWithToken.resetPasswordExpires);
-    console.log('Now:', new Date());
-    console.log('Expired?', userWithToken.resetPasswordExpires < Date.now());
-  }
 
   const user = await User.findOne({
     resetPasswordToken: hashedToken,
     resetPasswordExpires: { $gt: Date.now() }
   });
-  console.log('User found (with expiry):', user ? 'YES' : 'NO');
 
-  //2) If token has not expired, and there is user, set the new password
+  // 2) If token has not expired, and there is user, set the new password
   if (!user) {
-    console.log('No user found, returning 400');
     return next(new AppError('Token is invalid or has expired', 400));
   }
-  console.log('Setting new password...');
   user.password = req.body.password;
   user.passwordConfirm = req.body.passwordConfirm;
   user.resetPasswordToken = undefined;
   user.resetPasswordExpires = undefined;
   await user.save();
-  console.log('User saved successfully');
 
-  //3) Update changedPasswordAt property for the user (handled by pre-save middleware)
+  // 3) Update changedPasswordAt property for the user (handled by pre-save middleware)
 
-  //4) Log the user in, send JWT
+  // 4) Log the user in, send JWT
   createSendToken(user, 200, res);
 });
 
@@ -287,7 +248,7 @@ exports.updatePassword = catchAsync(async (req, res, next) => {
   // User.findByIdAndUpdate will NOT work as intended!
 
   // 4) Log user in, send JWT or redirect for form submissions
-  const isFormSubmission = req.body._method || req.headers.accept.includes('text/html');
+  const isFormSubmission = req.body._method || (req.headers.accept || '').includes('text/html');
 
   if (isFormSubmission) {
     // Redirect back to profile page with success
